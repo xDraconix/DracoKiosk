@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c171c">
+  <meta name="description" content="DracoKiosk macht aus deinem Android-Tablet ein Web-Display mit Vollbild, PIN-geschütztem Menü und automatischer Abdunklung.">
+  <link rel="canonical" href="https://kiosk.draconix.org/">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>DracoKiosk – Der Kiosk-Browser für Android-Tablets</title>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Hauptnavigation">
+      <a class="brand" href="./"><img src="logo.svg" alt="" width="42" height="42">DracoKiosk</a>
+      <div class="nav-links">
+        <a class="feature-link" href="#funktionen">Funktionen</a>
+        <a href="https://github.com/xDraconix/DracoKiosk">GitHub</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="kicker">Kiosk-Browser für Android</p>
+        <h1>Deine Webseite.<br><span>Im Vollbild.</span></h1>
+        <p class="intro">Mach aus deinem Tablet ein Web-Display für Dashboards, Infoseiten oder den Empfang. URL einstellen, PIN vergeben und loslegen.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/xDraconix/DracoKiosk/releases/latest/download/DracoKiosk.apk">Aktuelle APK herunterladen</a>
+          <a class="release" href="https://github.com/xDraconix/DracoKiosk/releases/latest">Release ansehen</a>
+        </div>
+        <p class="compat">Android 9 oder neuer · Getestet auf Fire HD 10 (11. Generation)</p>
+      </div>
+      <figure class="product">
+        <div class="tablet">
+          <div class="camera"></div>
+          <div class="screen" aria-hidden="true">
+            <div class="screen-head"><span>Werkstatt</span><span class="online"><i></i>Online</span></div>
+            <div class="screen-title">Raumübersicht</div>
+            <div class="screen-readings">
+              <div><span>Temperatur</span><strong>21,4 °C</strong></div>
+              <div><span>Luftfeuchte</span><strong>46 %</strong></div>
+            </div>
+            <div class="screen-chart"><span>Temperaturverlauf</span><div class="chart-line"></div></div>
+          </div>
+        </div>
+        <figcaption>Beispiel einer Webseite im DracoKiosk-Vollbild</figcaption>
+      </figure>
+    </section>
+    <section class="features" id="funktionen">
+      <div class="shell">
+        <h2>Für Tablets, die eine Seite zeigen.</h2>
+        <div class="feature-grid">
+          <article>
+            <span class="glyph glyph-frame" aria-hidden="true"></span>
+            <h3>Webseite im Vollbild</h3>
+            <p>Wähle eine HTTP- oder HTTPS-Adresse. DracoKiosk speichert sie und lädt sie bei jedem App-Start.</p>
+          </article>
+          <article>
+            <span class="glyph glyph-lock" aria-hidden="true"></span>
+            <h3>Einstellungen per PIN</h3>
+            <p>Wische vom linken Rand nach rechts. Nach der vierstelligen PIN öffnet sich das Menü zum Einstellen und Beenden.</p>
+          </article>
+          <article>
+            <span class="glyph glyph-sun" aria-hidden="true"></span>
+            <h3>Automatisch abdunkeln</h3>
+            <p>Lege eine Wartezeit zwischen 30 Sekunden und 30 Minuten fest. Der erste Tipp stellt die normale Helligkeit wieder her.</p>
+          </article>
+        </div>
+        <div class="managed">
+          <div><h3>Verwalteter Kioskmodus</h3><p>Auf freigegebenen Android-Geräten kann Lock Task Mode zusätzlich die Systemnavigation sperren.</p></div>
+          <a href="https://github.com/xDraconix/DracoKiosk#systemnavigation-sperren">Einrichtung auf GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34">DracoKiosk</a>
+    <a href="https://github.com/xDraconix/DracoKiosk/releases">Alle Releases</a>
+  </footer>
+</body>
+</html>

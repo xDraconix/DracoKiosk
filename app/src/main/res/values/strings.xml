@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">DracoKiosk</string>
+    <color name="draco_background">#102532</color>
+    <string name="dim_after">Display abdunkeln nach</string>
+    <string name="lock_task">Systemnavigation sperren (Lock Task Mode)</string>
+    <string name="lock_task_unavailable">Die Geräteverwaltung muss DracoKiosk zuerst für Lock Task Mode freigeben.</string>
+    <string name="lock_task_description">Blendet die Systemnavigation aus. Das PIN-Menü bleibt erreichbar.</string>
+    <string name="lock_task_start_failed">Die Systemsperre konnte nicht aktiviert werden. Prüfe die Freigabe in der Geräteverwaltung.</string>
+    <string name="lock_task_stop_failed">Die Systemsperre konnte nicht beendet werden. Prüfe die Richtlinie der Geräteverwaltung.</string>
+</resources>
