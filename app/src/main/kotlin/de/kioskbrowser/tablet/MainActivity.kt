@@ -7,6 +7,9 @@ import android.app.AlertDialog
 import android.app.KeyguardManager
 import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
+import android.content.BroadcastReceiver
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.Context
 import android.graphics.Color
 import android.os.Build
@@ -130,14 +133,53 @@ class MainActivity : Activity() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus && dialog == null) hideSystemBars()
+        if (hasFocus && dialog == null) {
+            hideSystemBars()
+            requestPreferredPinning()
+        }
+    }
+
+    private var pinRequested = false
+    private val unlockedReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == Intent.ACTION_USER_PRESENT) {
+                pinRequested = false
+                requestPreferredPinning()
+            }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        pinRequested = false
+        val filter = IntentFilter(Intent.ACTION_USER_PRESENT)
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(unlockedReceiver, filter, Context.RECEIVER_EXPORTED)
+        } else {
+            registerReceiver(unlockedReceiver, filter)
+        }
+    }
+
+    private fun requestPreferredPinning() {
+        if (!active || !hasWindowFocus() || dialog != null || isFinishing || pinRequested ||
+            !preferences.getBoolean("pin_screen_enabled", false) || lockTaskEnabled ||
+            getSystemService(KeyguardManager::class.java).isKeyguardLocked ||
+            devicePolicy.isLockTaskPermitted(packageName) ||
+            activityManager.lockTaskModeState != ActivityManager.LOCK_TASK_MODE_NONE
+        ) return
+        pinRequested = true
+        try {
+            startLockTask()
+        } catch (_: RuntimeException) {
+            Toast.makeText(this, R.string.pin_screen_failed, Toast.LENGTH_LONG).show()
+        }
     }
 
     override fun onResume() {
         super.onResume()
         active = true
         resetIdleTimer()
-        if (hasPin && lockTaskEnabled) activateLockTask()
+        if (hasPin && lockTaskEnabled) activateLockTask() else requestPreferredPinning()
     }
 
     override fun onPause() {
@@ -180,7 +222,7 @@ class MainActivity : Activity() {
     }
 
     private fun exitLockTask(): Boolean {
-        if (activityManager.lockTaskModeState != ActivityManager.LOCK_TASK_MODE_LOCKED) return true
+        if (activityManager.lockTaskModeState == ActivityManager.LOCK_TASK_MODE_NONE) return true
         return try {
             stopLockTask()
             true
@@ -215,6 +257,7 @@ class MainActivity : Activity() {
     }
 
     override fun onStop() {
+        unregisterReceiver(unlockedReceiver)
         dialog?.dismiss()
         closeSidebar()
         super.onStop()
@@ -375,6 +418,16 @@ class MainActivity : Activity() {
             isEnabled = lockTaskAvailable || isChecked
             setPadding(0, dp(16), 0, 0)
         }
+        val pinned = activityManager.lockTaskModeState == ActivityManager.LOCK_TASK_MODE_PINNED
+        val pinScreenSwitch = Switch(this).apply {
+            setText(R.string.pin_screen)
+            isChecked = pinned || preferences.getBoolean("pin_screen_enabled", false)
+            isEnabled = isChecked || (!devicePolicy.isLockTaskPermitted(packageName) && !lockTaskSwitch.isChecked)
+        }
+        lockTaskSwitch.setOnCheckedChangeListener { _, checked ->
+            if (checked) pinScreenSwitch.isChecked = false
+            pinScreenSwitch.isEnabled = !checked && (pinned || !devicePolicy.isLockTaskPermitted(packageName))
+        }
         val form = column().apply {
             addView(urlField)
             addView(newPin)
@@ -385,6 +438,8 @@ class MainActivity : Activity() {
                 setPadding(0, dp(16), 0, 0)
             })
             addView(dimSelector)
+            addView(pinScreenSwitch)
+            addView(TextView(this@MainActivity).apply { setText(R.string.pin_screen_help) })
             addView(lockTaskSwitch)
             addView(TextView(this@MainActivity).apply {
                 setText(if (lockTaskAvailable) R.string.lock_task_description else R.string.lock_task_unavailable)
@@ -407,8 +462,11 @@ class MainActivity : Activity() {
                 return@showForm false
             }
             val enableLockTask = lockTaskSwitch.isChecked
-            if (!enableLockTask && lockTaskEnabled && !exitLockTask()) return@showForm false
+            if (((!enableLockTask && lockTaskEnabled) || (pinned && !pinScreenSwitch.isChecked)) &&
+                !exitLockTask()
+            ) return@showForm false
             preferences.edit().apply {
+                putBoolean("pin_screen_enabled", pinScreenSwitch.isChecked && !enableLockTask)
                 putBoolean("lock_task_enabled", enableLockTask)
                 putString("url", url)
                 putInt("dim_timeout_seconds", dimTimeouts[dimSelector.selectedItemPosition])
@@ -422,6 +480,10 @@ class MainActivity : Activity() {
             }.apply()
             if (firstRun || url != originalUrl) loadStartPage()
             if (enableLockTask) activateLockTask()
+            else {
+                pinRequested = false
+                root.post { requestPreferredPinning() }
+            }
             true
         }
     }

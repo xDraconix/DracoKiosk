@@ -22,6 +22,10 @@ Die Test-APK liegt unter `app/build/outputs/apk/debug/app-debug.apk`.
 
 Adressen ohne Schema werden als HTTPS geöffnet. Für lokale Seiten mit unverschlüsseltem HTTP kann die Adresse ausdrücklich mit `http://` beginnen. Die PIN wird als gesalzener Hash gespeichert. Nach fünf falschen PIN-Eingaben sperrt die App die Eingabe für 30 Sekunden.
 
+## Bildschirm bei App-Nutzung fixieren
+
+Unter **Einstellungen → Bildschirm bei App-Nutzung fixieren** kannst du Androids Bildschirmfixierung anfordern. Tippe auf **Speichern** und bestätige den Systemdialog, sofern das Gerät ihn anbietet. Die App speichert die Auswahl und fordert beim nächsten Öffnen sowie nach dem Entsperren erneut die Fixierung an. Android kann dafür eine Bestätigung verlangen. Über das PIN-Menü kannst du die Fixierung durch Ausschalten und Speichern oder über **Beenden** lösen. Android stellt außerdem eine eigene Geste zum Lösen bereit.
+
 ## Systemnavigation sperren
 
 Unter **Einstellungen → Systemnavigation sperren (Lock Task Mode)** lässt sich der verwaltete Kioskmodus aktivieren. Der Schalter wird verfügbar, sobald DracoKiosk Geräteinhaber ist oder eine bestehende Geräteverwaltung das Paket `de.kioskbrowser.tablet` für Lock Task freigegeben hat. Bei einer externen Geräteverwaltung bestimmt deren Lock-Task-Richtlinie, welche Systemfunktionen sichtbar bleiben.

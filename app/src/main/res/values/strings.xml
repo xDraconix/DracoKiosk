@@ -7,4 +7,7 @@
     <string name="lock_task_description">Blendet die Systemnavigation aus. Das PIN-Menü bleibt erreichbar.</string>
     <string name="lock_task_start_failed">Die Systemsperre konnte nicht aktiviert werden. Prüfe die Freigabe in der Geräteverwaltung.</string>
     <string name="lock_task_stop_failed">Die Systemsperre konnte nicht beendet werden. Prüfe die Richtlinie der Geräteverwaltung.</string>
+    <string name="pin_screen">Bildschirm bei App-Nutzung fixieren</string>
+    <string name="pin_screen_help">DracoKiosk fordert die Fixierung beim Öffnen und nach dem Entsperren erneut an. Bestätige die Systemabfrage. Falls sie ausbleibt, prüfe die Bildschirmfixierung in den Geräteeinstellungen.</string>
+    <string name="pin_screen_failed">Android konnte die Bildschirmfixierung nicht starten.</string>
 </resources>
