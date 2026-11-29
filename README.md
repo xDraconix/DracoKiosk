@@ -45,3 +45,7 @@ Nach der Freigabe den Schalter in der App einschalten und speichern. Die Sperre 
 Die signierte APK ist im jeweils aktuellen [GitHub-Release](https://github.com/xDraconix/DracoKiosk/releases/latest) verfügbar. Auf der [Projektwebsite](https://kiosk.draconix.org/) verlinkt der Download direkt auf dieses Release. Veröffentlichte APKs behalten den Dateinamen `DracoKiosk.apk`.
 
 Die öffentliche Release-APK verwendet einen eigenen Signaturschlüssel. Android akzeptiert sie als Update für eine zuvor installierte Release-APK mit derselben Signatur. Eine installierte Debug-APK verwendet eine andere Signatur. Beim Wechsel muss die Debug-App vorher deinstalliert werden, wodurch ihre lokalen Einstellungen gelöscht werden.
+
+## Lizenz
+
+DracoKiosk steht unter der [PolyForm Noncommercial License 1.0.0](LICENSE). Für die Nutzung gelten die Bedingungen im Lizenztext. Mitgelieferte Drittanbieterkomponenten unterliegen ihren jeweiligen Lizenzen.
